@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Refrigeração - Conforto Térmico do Jeito Certo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos gerais */
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #ff6d00;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 1.5px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+
+        /* Header */
+        header {
+            background-color: rgb(235, 255, 254);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            /* Espaço entre imagem e texto */
+
+        }
+
+        .logo-img {
+            height: 25px;
+            /* Ajuste conforme o tamanho ideal */
+            width: auto;
+            animation: girarLogo 10s linear infinite;
+            transform-origin: center;
+
+        }
+
+        @keyframes girarLogo {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        .logo h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/imag.avif');
+
+
+            /* url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Banner Rotativo */
+        .banner {
+            background-color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .banner-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .banner-slide {
+            flex: 0 0 auto;
+            width: 300px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Serviços */
+        .services {
+            background-color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Sobre */
+        .about {
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-values {
+            margin-top: 30px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .value-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contato */
+        .contact {
+            background-color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .map {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Agendamento */
+        .scheduling {
+            background-color: var(--light);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Depoimentos */
+        .testimonials {
+            background-color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: "❝";
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            line-height: 1;
+        }
+
+        .testimonial-card:after {
+            content: "";
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            line-height: 1;
+        }
+
+        .testimonial-text::before {
+            content: "";
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: -15px;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .testimonial-text::after {
+            content: "❞";
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            bottom: -10px;
+            right: -15px;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            position: relative;
+            /* padding: 2rem;
+            z-index: 1; */
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Galeria */
+        .gallery {
+            background-color: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Dicas */
+        .tips {
+            background-color: white;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tip-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .tip-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .tip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .tip-card:hover .tip-image img {
+            transform: scale(1.05);
+        }
+
+        .tip-content {
+            padding: 20px;
+        }
+
+        .tip-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo p {
+            color: #ccc;
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: white;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="images/LOGO A-W-.png" alt="Logo AW Refrigeração" class="logo-img" />
+                <h1>AW <span>REFRIGERAÇÃO</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="#scheduling">Agendamento</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Assistência Técnica Especializada</h2>
+            <p>Na <span class="highlight">AW Refrigeração</span>, oferecemos soluções completas em assistência técnica
+                para eletrodomésticos com <span class="highlight">profissionalismo, confiança e agilidade</span>.
+                Atendemos residências e comércios em Curitiba e região.</p>
+            <a href="#contact" class="btn btn-whatsapp">Solicitar atendimento via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Banner Rotativo -->
+    <section class="banner">
+        <div class="container">
+            <h3 class="section-title">Nossos Serviços</h3>
+            <div class="banner-slider">
+                <div class="banner-slide">
+                    <img src="images/4.jpg" alt="Conserto de Geladeiras">
+                </div>
+                <div class="banner-slide">
+                    <img src="images/6.jpg" alt="Manutenção de Ar Condicionado">
+                </div>
+                <div class="banner-slide">
+                    <img src="images/Máquina de Lavar.png" alt="Reparo de Máquinas de Lavar">
+                </div>
+                <div class="banner-slide">
+                    <img src="images/conserto-fogao.webp" alt="Conserto de Fogões">
+                </div>
+            </div>
+            <p class="highlight" style="margin-top: 20px; font-size: 1.2rem;">"Seu conforto começa com um bom
+                funcionamento."</p>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>Geladeiras</h3>
+                    <p>Conserto, manutenção preventiva e corretiva para todos os modelos de geladeiras e refrigeradores.
+                        Resolvemos problemas de refrigeração, vazamentos e muito mais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Fogões</h3>
+                    <p>Reparo de queimadores, fornos, termostatos e problemas elétricos em fogões a gás e elétricos.
+                        Garantimos segurança e eficiência no funcionamento.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Máquinas de Lavar</h3>
+                    <p>Assistência técnica especializada em máquinas de lavar roupa e louça. Corrigimos vazamentos,
+                        problemas de centrifugação, drenagem e muito mais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-icicles"></i>
+                    </div>
+                    <h3>Freezers</h3>
+                    <p>Manutenção e reparo de freezers horizontais e verticais. Solucionamos problemas de temperatura,
+                        degelo e componentes elétricos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-radiation"></i>
+                    </div>
+                    <h3>Micro-ondas</h3>
+                    <p>Conserto de micro-ondas com problemas de aquecimento, porta, prato giratório e painel de
+                        controle. Utilizamos peças de qualidade.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; background-color: var(--light); padding: 25px; border-radius: 10px;">
+                <h3 style="text-align: center; margin-bottom: 15px;">Importância da Manutenção Preventiva</h3>
+                <p>A manutenção preventiva de eletrodomésticos é essencial para garantir seu funcionamento adequado,
+                    prolongar a vida útil dos equipamentos e evitar gastos desnecessários com consertos. Realizar
+                    verificações periódicas pode identificar pequenos problemas antes que se tornem grandes defeitos,
+                    garantindo economia de energia e prevenindo danos maiores.</p>
+
+                <h4 style="margin-top: 20px;">Como identificar quando seu eletrodoméstico precisa de assistência
+                    técnica:</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Barulhos incomuns durante o funcionamento</li>
+                    <li>Vazamentos de água ou fluído refrigerante</li>
+                    <li>Aquecimento excessivo da carcaça</li>
+                    <li>Consumo anormal de energia</li>
+                    <li>Falhas no funcionamento ou ciclos incompletos</li>
+                    <li>Cheiros estranhos ou queimados</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre a Empresa</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Quem Somos</h3>
+                    <p>A AW Refrigeração atua no mercado de Curitiba e região há mais de 10 anos, oferecendo serviços
+                        especializados em assistência técnica para eletrodomésticos. Fundada por André e Felipe, nossa
+                        empresa nasceu da paixão por resolver problemas e proporcionar conforto aos nossos clientes.</p>
+
+                    <h3>Nossa Missão</h3>
+                    <p>Oferecer soluções rápidas e eficientes em assistência técnica, garantindo o funcionamento ideal
+                        dos eletrodomésticos e proporcionando conforto e tranquilidade para residências e empresas.</p>
+
+                    <h3>Nosso Diferencial</h3>
+                    <p>Na AW Refrigeração, valorizamos a transparência, o atendimento personalizado e a qualidade no
+                        serviço. Nossos técnicos são especializados e utilizam ferramentas e peças de alta qualidade
+                        para garantir a satisfação total dos nossos clientes.</p>
+
+                    <div class="about-values">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <h4>Compromisso com o Cliente</h4>
+                                <p>Nosso foco é a satisfação total do cliente, com atendimento ágil e transparente.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h4>Qualidade Garantida</h4>
+                                <p>Utilizamos peças de qualidade e oferecemos garantia em todos os nossos serviços.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Atendimento Rápido</h4>
+                                <p>Entendemos a urgência quando um eletrodoméstico para de funcionar, por isso
+                                    priorizamos a agilidade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Técnico da AW Refrigeração">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Fale Conosco</h3>
+                    <p>Estamos prontos para atender suas necessidades. Entre em contato conosco pelos canais abaixo:</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>André</h4>
+                            <p><a href="https://wa.me/5541995453157" class="btn btn-whatsapp"
+                                    style="padding: 8px 15px; font-size: 0.9rem;">+55 (41) 9 9545-3157</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>Felipe</h4>
+                            <p><a href="https://wa.me/5541998232254" class="btn btn-whatsapp"
+                                    style="padding: 8px 15px; font-size: 0.9rem;">+55 (41) 9 9823-2254</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua Sant'Ana do Itararé, 1069 - Sítio Cercado, Curitiba - PR</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.238258995824!2d-49.32438892457702!3d-25.463977633320987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce3d0b9c1e85d%3A0x6a4a55c4b2c4f4f4!2sRua%20Sant&#39;Ana%20do%20Itarar%C3%A9%2C%201069%20-%20S%C3%ADtio%20Cercado%2C%20Curitiba%20-%20PR%2C%2081905-270!5e0!3m2!1spt-BR!2sbr!4v1689876543210!5m2!1spt-BR!2sbr"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agendamento -->
+    <section class="scheduling" id="scheduling">
+        <div class="container">
+            <h2 class="section-title">Agendamento Online</h2>
+            <div class="form-container">
+                <form id="scheduling-form">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefone</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appliance">Tipo de Aparelho</label>
+                        <select id="appliance" class="form-control" required>
+                            <option value="">Selecione...</option>
+                            <option value="geladeira">Geladeira</option>
+                            <option value="fogao">Fogão</option>
+                            <option value="maquina-lavar">Máquina de Lavar</option>
+                            <option value="freezer">Freezer</option>
+                            <option value="microondas">Micro-ondas</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="problem">Descrição do Problema</label>
+                        <textarea id="problem" class="form-control" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schedule">Melhor Horário para Visita</label>
+                        <select id="schedule" class="form-control" required>
+                            <option value="">Selecione...</option>
+                            <option value="manha">Manhã (8h às 12h)</option>
+                            <option value="tarde">Tarde (13h às 18h)</option>
+                            <option value="sabado">Sábado (8h às 12h)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Solicitar Agendamento</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">O que Nossos Clientes Dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Chamei a AW Refrigeração para consertar minha geladeira e fiquei impressionado com a rapidez e
+                        profissionalismo. O técnico foi muito educado, explicou todo o problema e o orçamento foi justo.
+                        Recomendo!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div>
+                            <h4>Maria Clara</h4>
+                            <p>Sítio Cercado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Minha máquina de lavar quebrou no meio da semana, e eu precisava urgentemente. A AW
+                        Refrigeração atendeu rapidamente, veio no mesmo dia e resolveu o problema com honestidade.
+                        Serviço de qualidade!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div>
+                            <h4>João Silva</h4>
+                            <p>Curitiba</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Já utilizei os serviços da AW várias vezes, tanto em casa quanto no meu comércio. Sempre
+                        atendem com agilidade, preço justo e ótimo atendimento. São minha primeira opção para
+                        assistência técnica."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div>
+                            <h4>Ana Souza</h4>
+                            <p>Restaurante Sabor Caseiro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title">Antes e Depois</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/conserto-fogao.webp" alt="Reparo de Fogão">
+                    <div class="gallery-caption">Fogão com queimador danificado - Reparado</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/4.jpg" alt="Conserto de Geladeira">
+                    <div class="gallery-caption">Geladeira sem refrigeração - Consertada</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/Máquina de Lavar.png">
+                    <div class="gallery-caption">Máquina de lavar com vazamento - Corrigido</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dicas -->
+    <section class="tips">
+        <div class="container">
+            <h2 class="section-title">Dicas e Conservação</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://s.zst.com.br/cms-assets/2025/07/motor-da-geladeira.webp" alt="Geladeira">
+                    </div>
+                    <div class="tip-content">
+                        <h3>5 Sinais de que sua Geladeira Precisa de Manutenção</h3>
+                        <p>Descubra os sinais que indicam problemas na sua geladeira antes que se tornem grandes
+                            defeitos.</p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://assistechglobal.com/wp-content/uploads/2023/09/mamaquina-de-lavar.jpg"
+                            alt="Máquina de Lavar">
+                    </div>
+                    <div class="tip-content">
+                        <h3>Como Prolongar a Vida Útil da Máquina de Lavar</h3>
+                        <p>Dicas simples para manter sua máquina de lavar funcionando perfeitamente por mais tempo.</p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://grupolar.com.br/wp-content/uploads/2023/05/dicas-para-economizar-energia-casa-e1683653648194.jpg"
+                            alt="Ar Condicionado">
+                    </div>
+                    <div class="tip-content">
+                        <h3>Economize Energia com Manutenção Preventiva</h3>
+                        <p>Saiba como a manutenção regular pode reduzir o consumo de energia dos seus eletrodomésticos.
+                        </p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h2>AW REFRIGERAÇÃO</h2>
+                    <p>Conforto térmico do jeito certo</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                        <li><a href="#scheduling">Agendamento</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Contato</h3>
+                    <p><i class="fab fa-whatsapp"></i> André: (41) 9 9545-3157</p>
+                    <p><i class="fab fa-whatsapp"></i> Felipe: (41) 9 9823-2254</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Sant'Ana do Itararé, 1069 - Sítio Cercado, Curitiba -
+                        PR</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <img src="images/LOGO A-W-.png" alt="Logo AW Refrigeração" class="logo-img" />
+                <p>&copy; 2023 AW Refrigeração - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function () {
+            document.querySelector('nav ul').style.display =
+                document.querySelector('nav ul').style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Form submission
+        document.getElementById('scheduling-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Agendamento solicitado com sucesso! Entraremos em contato em breve para confirmar.');
+            this.reset();
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
